@@ -105,7 +105,7 @@ a.cv:hover{text-decoration:underline;text-decoration-thickness:.06em}
 .fig:hover .stage img,.fig:focus-visible .stage img{filter:none}
 .js .stage img.rv{transition:clip-path .55s linear var(--d,0ms),filter .35s ease}
 @keyframes gl{0%{clip-path:inset(0 0 80% 0);transform:translate(-8px,0)}20%{clip-path:inset(30% 0 40% 0);transform:translate(10px,0)}40%{clip-path:inset(60% 0 10% 0);transform:translate(-5px,0)}60%{clip-path:inset(10% 0 60% 0);transform:translate(6px,0)}80%{clip-path:inset(0);transform:translate(-2px,0)}100%{clip-path:inset(0);transform:none}}
-.fig figcaption{display:flex;flex-direction:column;padding-bottom:10px;border-bottom:1px solid var(--k);font:500 11px/1.4 var(--sans);letter-spacing:.02em;text-transform:uppercase}
+.fig figcaption{display:flex;flex-direction:column;min-height:calc(5.6em + 11px);padding-bottom:10px;border-bottom:1px solid var(--k);font:500 11px/1.4 var(--sans);letter-spacing:.02em;text-transform:uppercase}
 @media (hover:none){.stage img{filter:none}}
 
 /* click-to-enlarge */
@@ -245,6 +245,22 @@ html{scroll-behavior:auto}
   <div class="sh mono"><span>[IDX_04] STUDIO_ARCHIVE</span></div>
   <h2 class="big" data-x=".2" style="margin-bottom:.3em">ARTS</h2>
   <div class="gal">
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/thorns.jpg" width="900" height="1200" alt="THORNS" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>THORNS</span><span>ACRYLIC ON CANVAS</span><span>30 × 40 IN</span><span>12.24.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/whoami.jpg" width="1200" height="943" alt="WHO AM I" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>WHO AM I</span><span>ACRYLIC ON CANVAS</span><span>14 × 11 IN</span><span>12.5.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/sunset2.jpg" width="900" height="1200" alt="SUNSET PT.2" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>SUNSET PT.2</span><span>ACRYLIC ON CANVAS</span><!-- TODO: add canvas size span here, e.g. <span>12 × 16 IN</span> --><span>11.25.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/spades.jpg" width="900" height="1200" alt="SPADES" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>SPADES</span><span>ACRYLIC ON CANVAS</span><span>18 × 24 IN</span><span>11.20.26</span></figcaption>
+    </figure>
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/valentines.jpg" width="1200" height="900" alt="VALENTINES DAY" draggable="false" loading="lazy"></div>
       <figcaption class="rv"><span>VALENTINES DAY</span><span>ACRYLIC ON CANVAS</span><span>18 × 24 IN</span><span>11.8.26</span></figcaption>
