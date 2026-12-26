@@ -112,10 +112,13 @@ a.cv:hover{text-decoration:underline;text-decoration-thickness:.06em}
 .fig{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage img,.zoom img{-webkit-user-drag:none;user-select:none}
 .zoom{cursor:pointer}
-.zoom{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(255,255,255,.95)}
+.zoom{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:calc(4vh + env(safe-area-inset-top,0px)) 4vw calc(4vh + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95)}
 .zoom.open{display:flex}
 .zoom figure{margin:0;display:flex;flex-direction:column;width:fit-content;max-width:100%}
 .zoom img{display:block;width:auto;height:auto;max-width:min(72vw,880px);max-height:62vh}
+.zoom[data-o="p"] img{max-width:min(80vw,760px);max-height:min(78vh,calc(92vh - 110px))}
+@supports (height:1dvh){.zoom[data-o="p"] img{max-height:min(78dvh,calc(92dvh - 110px))}}
+@media (max-width:760px){.zoom img,.zoom[data-o="p"] img{max-width:92vw}}
 .zoom figcaption{align-self:stretch;display:flex;flex-direction:column;margin-top:12px;padding-bottom:10px;border-bottom:1px solid var(--k);font:500 11px/1.4 var(--sans);letter-spacing:.02em;text-transform:uppercase}
 .zoom.open img{animation:zin .4s linear}
 @keyframes zin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -255,7 +258,7 @@ html{scroll-behavior:auto}
     </figure>
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/sunset2.jpg" width="900" height="1200" alt="SUNSET PT.2" draggable="false" loading="lazy"></div>
-      <figcaption class="rv"><span>SUNSET PT.2</span><span>ACRYLIC ON CANVAS</span><!-- TODO: add canvas size span here, e.g. <span>12 × 16 IN</span> --><span>11.25.26</span></figcaption>
+      <figcaption class="rv"><span>SUNSET PT.2</span><span>ACRYLIC ON CANVAS</span><span>12 × 16 IN</span><span>11.25.26</span></figcaption>
     </figure>
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/spades.jpg" width="900" height="1200" alt="SPADES" draggable="false" loading="lazy"></div>
@@ -264,6 +267,10 @@ html{scroll-behavior:auto}
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/valentines.jpg" width="1200" height="900" alt="VALENTINES DAY" draggable="false" loading="lazy"></div>
       <figcaption class="rv"><span>VALENTINES DAY</span><span>ACRYLIC ON CANVAS</span><span>18 × 24 IN</span><span>11.8.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/holiday.jpg" width="900" height="1200" alt="EARLY HOLIDAY" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>EARLY HOLIDAY</span><span>TAPE &amp; MISC.</span><span>11.4.26</span></figcaption>
     </figure>
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/summer.jpg" width="1200" height="900" alt="SUMMER BLUES" draggable="false" loading="lazy"></div>
@@ -276,6 +283,14 @@ html{scroll-behavior:auto}
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/crescent.jpg" width="900" height="1200" alt="REFLECTIONS" draggable="false" loading="lazy"></div>
       <figcaption class="rv"><span>REFLECTIONS</span><span>ACRYLIC ON CANVAS</span><span>12 × 16 IN</span><span>9.19.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/music.jpg" width="900" height="1200" alt="MUSIC TO MY EARS" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>MUSIC TO MY EARS</span><span>MARKER</span><span>9.5.26</span></figcaption>
+    </figure>
+    <figure class="fig" tabindex="0">
+      <div class="stage"><img class="rv" src="paintings/scribble.jpg" width="900" height="1200" alt="SCRIBBLE" draggable="false" loading="lazy"></div>
+      <figcaption class="rv"><span>SCRIBBLE</span><span>MARKER</span><span>9.5.26</span></figcaption>
     </figure>
     <figure class="fig" tabindex="0">
       <div class="stage"><img class="rv" src="paintings/pearl.jpg" width="943" height="1200" alt="PEARL EARRING" draggable="false" loading="lazy"></div>
@@ -341,7 +356,7 @@ if(cx){
 }
 /* click a painting to enlarge; click anywhere (or Esc) to close */
 var Z=d.getElementById('zoom'),zi=Z.querySelector('img'),zc=Z.querySelector('figcaption'),lastFig=null;
-function openZ(f){var im=f.querySelector('img');zi.src=im.currentSrc||im.src;zi.alt=im.alt;zc.innerHTML=f.querySelector('figcaption').innerHTML;lastFig=f;Z.classList.add('open');Z.focus({preventScroll:true})}
+function openZ(f){var im=f.querySelector('img');zi.src=im.currentSrc||im.src;zi.alt=im.alt;Z.dataset.o=(+im.getAttribute('height')>+im.getAttribute('width'))?'p':'l';zc.innerHTML=f.querySelector('figcaption').innerHTML;lastFig=f;Z.classList.add('open');Z.focus({preventScroll:true})}
 function closeZ(){if(!Z.classList.contains('open'))return;Z.classList.remove('open');if(lastFig)lastFig.focus({preventScroll:true})}
 function tap(el,fn){
   var sx=0,sy=0,pid=null;
